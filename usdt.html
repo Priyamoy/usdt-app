@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>USDT Calculator</title>
+<style>
+body { font-family: Arial; background: #eaffea; padding: 20px; }
+.box { background: white; padding: 20px; border-radius: 10px; max-width: 400px; margin: auto; }
+input { width: 100%; padding: 8px; margin: 5px 0; }
+h2 { text-align: center; }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>USDT Calculator</h2>
+
+<label>Date</label>
+<input type="date">
+
+<label>Rate (INR per USDT)</label>
+<input type="number" id="rate">
+
+<label>Total Deposit (INR)</label>
+<input type="number" id="deposit" oninput="calc()">
+
+<label>Total USDT Sent</label>
+<input type="number" id="sent" oninput="calc()">
+
+<hr>
+
+<p><b>Total USDT:</b> <span id="usdt">0</span> USDT</p>
+<p><b>Due (My Side):</b> <span id="my">0</span> USDT</p>
+<p><b>Due (Your Side):</b> <span id="your">0</span> USDT</p>
+
+</div>
+
+<script>
+function calc(){
+let rate = document.getElementById('rate').value;
+let deposit = document.getElementById('deposit').value;
+let sent = document.getElementById('sent').value;
+
+let usdt = deposit / rate;
+let my = usdt - sent;
+let your = sent > usdt ? sent - usdt : 0;
+
+document.getElementById('usdt').innerText = usdt.toFixed(2);
+document.getElementById('my').innerText = my > 0 ? my.toFixed(2) : 0;
+document.getElementById('your').innerText = your.toFixed(2);
+}
+</script>
+
+</body>
+</html>
